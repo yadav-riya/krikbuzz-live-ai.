@@ -156,3 +156,42 @@ test('moderation rules catch abuse, spacing and stretched letters', () => {
   assert.equal(rulesBlock('What a catch by Jadeja!'), false);
   assert.equal(rulesBlock('Go India, 300 today'), false);
 });
+
+test('simulator starts a new innings after 10 wickets', () => {
+  let prev;
+  const balls = [];
+  for (let i = 1; i <= 11; i++) {
+    prev = M.nextBall(prev, {
+      seq: i, id: String(i), now: 'x',
+      rng: seq(11, 1)
+    });
+    balls.push(prev);
+  }
+  assert.equal(balls[9].inningsWickets, 10);
+  assert.equal(balls[10].innings, 2);
+  assert.equal(balls[10].inningsWickets, 1);
+  assert.equal(balls[10].seq, 11);
+  assert.equal(balls[10].over, 0);
+});
+
+test('simulator starts a new innings after 50 overs', () => {
+  let prev;
+  for (let i = 1; i <= 301; i++) {
+    prev = M.nextBall(prev, {
+      seq: i, id: String(i), now: 'x',
+      rng: seq(2, 1)
+    });
+  }
+  assert.equal(prev.innings, 2);
+  assert.equal(prev.over, 0);
+  assert.equal(prev.legalBallCount, 1);
+  assert.equal(prev.seq, 301);
+});
+
+test('prediction target advances to the next innings', () => {
+  assert.deepEqual(M.nextOverAfter({
+    innings: 1, over: 20,
+    inningsWickets: 10, legalBallCount: 123
+  }), { innings: 2, over: 0 });
+});
+

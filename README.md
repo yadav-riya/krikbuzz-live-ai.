@@ -38,7 +38,7 @@ Without these settings, the app continues with deterministic fallback commentary
 ## Tests
 
 ```sh
-npm test          # unit, Q&A/moderation and contract tests (38 tests)
+npm test          # unit, Q&A/moderation and contract tests (41 tests)
 npm run load      # 50 WebSocket fans; checks gap-free delivery and latency
 ```
 
@@ -122,8 +122,8 @@ troubleshooting and documentation assistance.
 
 ## Latest Test Results
 
-- Total tests: 38
-- Passed: 38
+- Total tests: 41
+- Passed: 41
 - Failed: 0
 
 Live provider verification and production deployment
@@ -134,5 +134,6 @@ are separate from automated testing.
 See .env.example for example configuration variables.
 Set these variables in the server environment before startup.
 Never commit real API keys or signing secrets.
+
 
 

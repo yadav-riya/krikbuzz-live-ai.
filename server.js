@@ -84,6 +84,7 @@ function load() {
   for (const b of balls) {
     if (aiCommentary.has(b.seq)) b.commentary = aiCommentary.get(b.seq);
     M.addBall(score, b);
+    b.inningsWickets = score.wickets;
   }
   previousOver = balls.at(-1)?.over ?? -1;
 }
@@ -194,12 +195,13 @@ function tick() {
   try {
     const prev = balls.at(-1);
     const b = M.nextBall(prev, { seq: balls.length + 1, id: crypto.randomUUID(), now: new Date().toISOString() });
-    if (b.over !== previousOver) {
-      if (previousOver >= 0) scorePredictions(b.innings, previousOver);
+    if (b.over !== previousOver || (prev && b.innings !== prev.innings)) {
+      if (prev) scorePredictions(prev.innings, prev.over);
       previousOver = b.over;
     }
     balls.push(b);
     M.addBall(score, b);
+    b.inningsWickets = score.wickets;
     fs.appendFileSync(BALLS_FILE, `${JSON.stringify(b)}\n`);
     broadcast({ type: 'ball', ...b });
     broadcast({ type: 'score', score: M.summarize(score) });
@@ -517,4 +519,6 @@ setInterval(() => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Krikbuzz Live running at http://localhost:${PORT} (ball every ${TICK_MS} ms)`);
 });
+
+
 

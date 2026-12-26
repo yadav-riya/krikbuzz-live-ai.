@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -16,7 +16,11 @@ function makeBalls(n, pattern) {
   const out = [];
   for (let s = 1; s <= n; s++) {
     prev = M.nextBall(prev, { seq: s, id: String(s), now: 'now', rng });
-    out.push(prev);
+    out.push({
+      ...prev,
+      batter: s % 2 ? 'Rohit Sharma' : 'Virat Kohli',
+      bowler: 'Jasprit Bumrah',
+    });
   }
   return out;
 }
@@ -141,3 +145,4 @@ test('moderation: the model can block, rules still block, and a failing model do
   assert.deepEqual(await moderate('boom'), { allowed: true }, 'model down: rules alone decide');
   assert.deepEqual(await moderate('you idiot'), { allowed: false }, 'rules block even if the model would allow');
 });
+
