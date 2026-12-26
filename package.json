@@ -1,0 +1,12 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A real-time, persistent cricket match centre.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/unit.test.js test/qa.test.js test/contract.test.js",
+    "load": "node scripts/load.js"
+  },
+  "engines": { "node": ">=18" }
+}
